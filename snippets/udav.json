@@ -1,0 +1,171 @@
+{
+  "Function": {
+    "prefix": "функція",
+    "description": "Function",
+    "body": [
+      "функція ${1:назва}(${2:параметр}):",
+      "\t${0:пропусти}"
+    ]
+  },
+  "Lambda expression": {
+    "prefix": "лямбда",
+    "description": "Lambda expression",
+    "body": [
+      "лямбда ${1:х}: ${0:х}"
+    ]
+  },
+  "If": {
+    "prefix": "якщо",
+    "description": "If",
+    "body": [
+      "якщо ${1:умова}:",
+      "\t${0:пропусти}"
+    ]
+  },
+  "If / else": {
+    "prefix": "якщоінакше",
+    "description": "If / else",
+    "body": [
+      "якщо ${1:умова}:",
+      "\t${2:пропусти}",
+      "інакше:",
+      "\t${0:пропусти}"
+    ]
+  },
+  "If / elif / else": {
+    "prefix": "а_якщо",
+    "description": "If / elif / else",
+    "body": [
+      "якщо ${1:умова}:",
+      "\t${2:пропусти}",
+      "а_якщо ${3:умова}:",
+      "\t${4:пропусти}",
+      "інакше:",
+      "\t${0:пропусти}"
+    ]
+  },
+  "For loop over a collection": {
+    "prefix": "для",
+    "description": "For loop over a collection",
+    "body": [
+      "для ${1:елемент} серед ${2:колекція}:",
+      "\t${0:пропусти}"
+    ]
+  },
+  "For loop over a range": {
+    "prefix": "длядіапазон",
+    "description": "For loop over a range",
+    "body": [
+      "для ${1:і} серед діапазон(${2:10}):",
+      "\t${0:пропусти}"
+    ]
+  },
+  "While loop": {
+    "prefix": "поки",
+    "description": "While loop",
+    "body": [
+      "поки ${1:умова}:",
+      "\t${0:пропусти}"
+    ]
+  },
+  "Match statement": {
+    "prefix": "обери",
+    "description": "Match statement",
+    "body": [
+      "обери ${1:значення}:",
+      "\tвипадок \"${2:зразок}\":",
+      "\t\t${3:пропусти}",
+      "\tвипадок _:",
+      "\t\t${0:пропусти}"
+    ]
+  },
+  "Try / except": {
+    "prefix": "спробуй",
+    "description": "Try / except",
+    "body": [
+      "спробуй:",
+      "\t${1:пропусти}",
+      "перехопи ${2:Exception} як ${3:помилка}:",
+      "\t${0:пропусти}"
+    ]
+  },
+  "Try / except / finally": {
+    "prefix": "спробуйнаприкінці",
+    "description": "Try / except / finally",
+    "body": [
+      "спробуй:",
+      "\t${1:пропусти}",
+      "перехопи ${2:Exception} як ${3:помилка}:",
+      "\t${4:пропусти}",
+      "наприкінці:",
+      "\t${0:пропусти}"
+    ]
+  },
+  "With statement": {
+    "prefix": "маючи",
+    "description": "With statement",
+    "body": [
+      "маючи open(\"${1:файл.txt}\", encoding=\"utf-8\") як ${2:файл}:",
+      "\t${0:пропусти}"
+    ]
+  },
+  "Class": {
+    "prefix": "клас",
+    "description": "Class",
+    "body": [
+      "клас ${1:Назва}:",
+      "\tфункція __init__(своє, ${2:поле}):",
+      "\t\tсвоє.${2:поле} = ${2:поле}",
+      "$0"
+    ]
+  },
+  "Class with a parent": {
+    "prefix": "класспадок",
+    "description": "Class with a parent",
+    "body": [
+      "клас ${1:Назва}(${2:Батько}):",
+      "\tфункція __init__(своє, ${3:поле}):",
+      "\t\tsuper().__init__()",
+      "\t\tсвоє.${3:поле} = ${3:поле}",
+      "$0"
+    ]
+  },
+  "Method": {
+    "prefix": "метод",
+    "description": "Method",
+    "body": [
+      "функція ${1:назва}(своє):",
+      "\t${0:пропусти}"
+    ]
+  },
+  "Import a module": {
+    "prefix": "підключи",
+    "description": "Import a module",
+    "body": [
+      "підключи ${0:модуль}"
+    ]
+  },
+  "Import from a module": {
+    "prefix": "із",
+    "description": "Import from a module",
+    "body": [
+      "із ${1:модуль} підключи ${0:назва}"
+    ]
+  },
+  "Run only when started directly": {
+    "prefix": "головна",
+    "description": "Run only when started directly",
+    "body": [
+      "якщо __name__ == \"__main__\":",
+      "\t${0:пропусти}"
+    ]
+  },
+  "Test block for *.test.udav files": {
+    "prefix": "тест",
+    "description": "Test block for *.test.udav files",
+    "body": [
+      "тест \"${1:назва}\":",
+      "\tпереконайся ${0:правда}"
+    ]
+  }
+}

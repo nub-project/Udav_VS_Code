@@ -1,35 +1,50 @@
 {
-  "name": "udav-extantion",
-  "displayName": "Udav Extantion",
-  "description": "Udav Programming Language",
-  "version": "0.0.1",
+  "name": "udav-lang",
+  "displayName": "Udav",
+  "description": "Highlighting and snippets for the Udav programming language (.udav), Python with Ukrainian keywords",
+  "version": "1.0.0",
+  "publisher": "NikitaBerezhnyj",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nub-project/Udav_VS_Code.git"
+  },
+  "icon": "assets/icon.png",
   "engines": {
     "vscode": "^1.83.0"
   },
   "categories": [
-    "Programming Languages"
+    "Programming Languages",
+    "Snippets"
   ],
   "contributes": {
-    "languages": [{
-      "id": "Udav",
-      "aliases": ["Udav", "Udav"],
-      "extensions": [".udav"],
-      "configuration": "./language-configuration.json",
-      "icon": {
-        "light": "icon-udav.png",
-        "dark": "icon-udav.png"
+    "languages": [
+      {
+        "id": "udav",
+        "aliases": [
+          "Udav"
+        ],
+        "extensions": [
+          ".udav"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "assets/icon.png",
+          "dark": "assets/icon.png"
+        }
       }
-    }],
-    "grammars": [{
-      "language": "Udav",
-      "scopeName": "source.udav",
-      "path": "./syntaxes/Udav.tmLanguage.json"
-    }],
+    ],
+    "grammars": [
+      {
+        "language": "udav",
+        "scopeName": "source.udav",
+        "path": "./syntaxes/udav.tmLanguage.json"
+      }
+    ],
     "snippets": [
       {
-        "language": "Udav",
-        "scopeName": "source.udav",
-        "path": "./snippets/Udav.Snippets.json"
+        "language": "udav",
+        "path": "./snippets/udav.json"
       }
     ]
   }
