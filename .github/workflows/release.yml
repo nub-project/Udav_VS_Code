@@ -11,7 +11,7 @@ permissions:
 env:
   NAME: udav-lang
   VERSION_COMMAND: jq -r .version package.json
-  CHECK_COMMAND: jq empty package.json language-configuration.json syntaxes/*.json snippets/*.json
+  CHECK_COMMAND: jq empty package.json language-configuration.json syntaxes/*.json snippets/*.json && node --check extension.js
   BUILD_COMMAND: npx --yes @vscode/vsce@3 package -o udav-lang.vsix
 
 jobs:

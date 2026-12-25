@@ -9,6 +9,7 @@ Syntax highlighting and snippets for [Udav](https://github.com/nub-project/Udav)
 ## Features
 
 - Highlighting for Ukrainian and English keywords, built-in names, declarations, calls, decorators, numbers, comments, strings and f-strings with `{}` expressions.
+- Formatting, the same as `udav format`, including `.editorconfig`.
 - Comment toggling, bracket matching, auto-closing pairs and indentation after `:`.
 - Snippets for the code structures below.
 
@@ -23,7 +24,13 @@ Syntax highlighting and snippets for [Udav](https://github.com/nub-project/Udav)
 | `підключи`, `із`, `головна` | imports and the `__main__` guard |
 | `тест` | test block for `*.test.udav` files |
 
-The extension does not run, check or format code. Use the `udav` command for that: `udav --check`, `udav format`, `udav test`.
+Formatting needs Udav 4.0 or later. The extension runs `udav` from `PATH`; set `udav.path` if it is somewhere else. To format on save:
+
+```json
+"[udav]": { "editor.formatOnSave": true }
+```
+
+The extension does not run or check code. Use `udav`, `udav --check` and `udav test` for that.
 
 ## Install
 

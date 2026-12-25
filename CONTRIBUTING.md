@@ -12,6 +12,7 @@ There is nothing to install or build. Reload the window after a change. **Develo
 
 ## Where things are
 
+- `extension.js` — runs `udav format`
 - `syntaxes/udav.tmLanguage.json` — highlighting
 - `snippets/udav.json` — snippets
 - `language-configuration.json` — comments, brackets and indentation

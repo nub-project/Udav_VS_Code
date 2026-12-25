@@ -1,7 +1,7 @@
 {
   "name": "udav-lang",
   "displayName": "Udav",
-  "description": "Highlighting and snippets for the Udav programming language (.udav), Python with Ukrainian keywords",
+  "description": "Highlighting, snippets and formatting for the Udav programming language (.udav), Python with Ukrainian keywords",
   "version": "1.0.0",
   "publisher": "NikitaBerezhnyj",
   "license": "MIT",
@@ -46,6 +46,23 @@
         "language": "udav",
         "path": "./snippets/udav.json"
       }
-    ]
+    ],
+    "configuration": {
+      "title": "Udav",
+      "properties": {
+        "udav.path": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "markdownDescription": "Path to the `udav` command. Empty means `udav` from `PATH`."
+        }
+      }
+    }
+  },
+  "main": "./extension.js",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    }
   }
 }
