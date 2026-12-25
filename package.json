@@ -1,8 +1,8 @@
 {
   "name": "udav-lang",
   "displayName": "Udav",
-  "description": "Highlighting, snippets and formatting for the Udav programming language (.udav), Python with Ukrainian keywords",
-  "version": "1.0.0",
+  "description": "Highlighting, snippets, errors, go to definition and formatting for the Udav programming language (.udav), Python with Ukrainian keywords",
+  "version": "1.1.0",
   "publisher": "NikitaBerezhnyj",
   "license": "MIT",
   "repository": {
@@ -54,7 +54,7 @@
           "type": "string",
           "default": "",
           "scope": "machine",
-          "markdownDescription": "Path to the `udav` command. Empty means `udav` from `PATH`."
+          "markdownDescription": "Path to the `udav` command. Empty means `udav` from `PATH`. Reload the window after a change."
         }
       }
     }
@@ -64,5 +64,8 @@
     "untrustedWorkspaces": {
       "supported": true
     }
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
   }
 }

@@ -8,11 +8,11 @@ Open the folder in VS Code and run the extension host:
 code --extensionDevelopmentPath="$PWD" path/to/some.udav
 ```
 
-There is nothing to install or build. Reload the window after a change. **Developer: Inspect Editor Tokens and Scopes** shows how a token is highlighted.
+Run `npm ci` once; there is nothing to build. Reload the window after a change. **Developer: Inspect Editor Tokens and Scopes** shows how a token is highlighted.
 
 ## Where things are
 
-- `extension.js` — runs `udav format`
+- `extension.js` — starts `udav lsp`; everything about the language itself lives in [Udav](https://github.com/nub-project/Udav/blob/main/src/udav/lsp.py)
 - `syntaxes/udav.tmLanguage.json` — highlighting
 - `snippets/udav.json` — snippets
 - `language-configuration.json` — comments, brackets and indentation

@@ -1,10 +1,18 @@
-const { execFile } = require('node:child_process');
+const { execFile, spawn } = require('node:child_process');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const vscode = require('vscode');
+const { LanguageClient } = require('vscode-languageclient/node');
 
-// Windows searches the current folder before PATH, and that folder is the user's project.
+let client;
+
+// Windows searches the current folder before PATH, so neither udav nor its python may start from the project.
+const environment = () => ({
+  cwd: os.homedir(),
+  env: { ...process.env, NoDefaultCurrentDirectoryInExePath: '1' },
+});
+
 function resolve(command) {
   if (process.platform !== 'win32' || path.isAbsolute(command)) return command;
   const names = path.extname(command) ? [command] : [`${command}.exe`, `${command}.cmd`];
@@ -12,45 +20,44 @@ function resolve(command) {
   return folders.flatMap((folder) => names.map((name) => path.join(folder, name))).find((file) => fs.existsSync(file));
 }
 
-function format(command, text, cwd) {
-  return new Promise((done, fail) => {
-    const file = resolve(command);
-    if (!file) return fail({ code: 'ENOENT' });
-    const options = { cwd, env: { ...process.env, NoDefaultCurrentDirectoryInExePath: '1' }, maxBuffer: 16 * 1024 * 1024 };
-    const callback = (error, stdout, stderr) => (error ? fail({ code: error.code, stderr }) : done(stdout));
-    // Node refuses to start a .cmd file directly.
-    const child = /\.(cmd|bat)$/i.test(file)
-      ? execFile(process.env.ComSpec || 'cmd.exe', ['/d', '/s', '/c', `""${file}" format -"`],
-          { ...options, windowsVerbatimArguments: true }, callback)
-      : execFile(file, ['format', '-'], options, callback);
-    child.stdin.on('error', () => {});
-    child.stdin.end(text);
+// Node refuses to start a .cmd file directly.
+function launch(file, argument) {
+  if (!/\.(cmd|bat)$/i.test(file)) return [file, [argument], environment()];
+  return [process.env.ComSpec || 'cmd.exe', ['/d', '/s', '/c', `""${file}" ${argument}"`],
+    { ...environment(), windowsVerbatimArguments: true }];
+}
+
+function versionOf(file) {
+  return new Promise((done) => {
+    execFile(...launch(file, '--version'), (error, stdout) => {
+      const found = !error && /^udav (\d+)\.(\d+)/.exec(stdout);
+      done(found ? { major: Number(found[1]), minor: Number(found[2]) } : undefined);
+    });
   });
 }
 
-async function provideDocumentFormattingEdits(document) {
+async function activate() {
   const command = vscode.workspace.getConfiguration('udav').get('path') || 'udav';
-  // `udav format -` reads .editorconfig from the current folder.
-  const cwd = document.uri.scheme === 'file' ? path.dirname(document.uri.fsPath) : os.homedir();
-  const text = document.getText();
-  try {
-    const formatted = await format(command, text, cwd);
-    if (formatted === text) return [];
-    return [vscode.TextEdit.replace(new vscode.Range(document.positionAt(0), document.positionAt(text.length)), formatted)];
-  } catch (error) {
+  const file = resolve(command);
+  const version = file && (await versionOf(file));
+  if (!version || version.major < 4 || (version.major === 4 && version.minor < 1)) {
     vscode.window.showWarningMessage(
-      error.stderr?.trim()
-        ? `Udav: ${error.stderr.trim()}`
-        : `Udav: не вдалося запустити "${command}". Встановіть Udav 4.0 або новіший чи вкажіть udav.path.`
+      `Udav: для помилок, підказок і форматування потрібен Udav 4.1.0 або новіший, а "${command}" ` +
+        `${version ? 'старіший' : 'не вдалося запустити'}. Задайте udav.path чи оновіть Udav і перезавантажте вікно.`
     );
-    return [];
+    return;
   }
-}
-
-function activate(context) {
-  context.subscriptions.push(
-    vscode.languages.registerDocumentFormattingEditProvider('udav', { provideDocumentFormattingEdits })
+  client = new LanguageClient(
+    'udav',
+    'Udav',
+    async () => spawn(...launch(file, 'lsp')),
+    { documentSelector: [{ scheme: 'file', language: 'udav' }, { scheme: 'untitled', language: 'udav' }] }
   );
+  await client.start();
 }
 
-module.exports = { activate };
+function deactivate() {
+  return client?.stop();
+}
+
+module.exports = { activate, deactivate };
