@@ -10,6 +10,7 @@ let client;
 // Windows searches the current folder before PATH, so neither udav nor its python may start from the project.
 const environment = () => ({
   cwd: os.homedir(),
+  windowsHide: true,
   env: { ...process.env, NoDefaultCurrentDirectoryInExePath: '1' },
 });
 
